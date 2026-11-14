@@ -61,8 +61,8 @@
       irq-gpios = <&gpio0 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
 #ifdef CONFIG_SHIELD_CROSSES_RIGHT
       automouse-layer = <1>;
+      snipe-layers = <4>;
 #endif
-      //snipe-layers = <4>;
   };
 
 };

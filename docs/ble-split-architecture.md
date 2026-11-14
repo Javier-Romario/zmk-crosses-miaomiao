@@ -68,11 +68,16 @@ This gives automatic recovery without user intervention: key press → reconnect
 
 ### `crosses.conf` (shared, both halves)
 
+> ⚠️ Precedence: this file lives in the **user config folder** (`config/crosses.conf`),
+> so it is applied AFTER — and overrides — the per-half shield configs in
+> `config/boards/shields/crosses/`. Sleep is intentionally NOT configured here.
+
 | Config | Value | Reason |
 |--------|-------|--------|
 | `CONFIG_BT_CTLR_TX_PWR_PLUS_8` | `y` | Max TX power for reliable range |
-| `CONFIG_ZMK_IDLE_SLEEP_TIMEOUT` | `900000` | 15 min default — overridden per-half |
-| `CONFIG_ZMK_IDLE_TIMEOUT` | `60000` | 60 s idle (note: left sleeps at 25 s so idle never fires on left) |
+| `CONFIG_BT_SMP_SC_PAIR_ONLY` | `n` | Allow non-SC pairing (BT 4.0 compatibility) |
+| `CONFIG_ZMK_BATTERY_REPORTING` | `y` | Report battery to host |
+| `CONFIG_ZMK_BATTERY_REPORT_INTERVAL` | `60` | 60 s report interval |
 
 ---
 

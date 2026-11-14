@@ -97,7 +97,7 @@ Each half has a PMW3610 trackball with a dedicated role:
 - **Right trackball** — cursor control at all times
 - **Left trackball** — dedicated scroll; horizontal movement is suppressed so only vertical scroll fires (prevents terminals interpreting horizontal movement as arrow keys)
 
-CPI is 1600 with a 4× divider (effective 400 CPI) for comfortable everyday movement. Snipe mode drops to 200 CPI for precision work. Mouse buttons (left/middle/right click) are available on the MOUSE layer, toggled via a right thumb combo.
+CPI is 1600 with a 4× divider (effective 400 CPI) for comfortable everyday movement. Snipe mode drops to 200 CPI for precision work (active on the FUN layer, layer 4). Mouse buttons (left/middle/right click) are available on the MOUSE layer, toggled via a right thumb combo.
 
 ## ZMK Studio
 

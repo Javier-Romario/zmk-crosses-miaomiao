@@ -57,6 +57,7 @@ build_side() {
     local side=$1
     local shield=$2
     local extra_args=$3
+    local snippets=$4
     
     echo "Building $side side..."
     
@@ -72,7 +73,7 @@ build_side() {
             west zephyr-export 2>/dev/null || true
             
             # Build
-            west build -s zmk/app -b ${BOARD} \${USB_LOGGING} -d build/${side} -p auto -- \
+            west build -s zmk/app -b ${BOARD} \${USB_LOGGING} ${snippets} -d build/${side} -p auto -- \
                 -DSHIELD=${shield} \
                 -DZMK_CONFIG=/workspace/config \
                 ${extra_args}
@@ -139,7 +140,7 @@ case "${1}" in
         ;;
     right)
         check_workspace
-        build_side "right" "$SHIELD_RIGHT" "-DCONFIG_ZMK_STUDIO=y"
+        build_side "right" "$SHIELD_RIGHT" "-DCONFIG_ZMK_STUDIO=y" "-S studio-rpc-usb-uart"
         ;;
     reset)
         check_workspace
@@ -148,7 +149,7 @@ case "${1}" in
     all)
         check_workspace
         build_side "left" "$SHIELD_LEFT"
-        build_side "right" "$SHIELD_RIGHT" "-DCONFIG_ZMK_STUDIO=y"
+        build_side "right" "$SHIELD_RIGHT" "-DCONFIG_ZMK_STUDIO=y" "-S studio-rpc-usb-uart"
         build_side "reset" "settings_reset"
         ;;
     clean)
