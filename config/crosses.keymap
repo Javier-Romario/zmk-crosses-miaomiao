@@ -33,6 +33,14 @@
             bindings = <&kp>, <&kp>;
         };
 
+        hm_shift: homerow_shift {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            bindings = <&kp>, <&kp>;
+        };
+
         caps_word: caps_word {
             compatible = "zmk,behavior-caps-word";
             #binding-cells = <0>;
@@ -195,7 +203,7 @@
             bindings = <
 &kp Q            &hm EXCL W    &hm AT E      &hm HASH R    &hm AMPS T       &hm MINUS Y   &hm EQUAL U   &hm LPAR I    &hm RPAR O    &hm SEMI P
 &kp A            &kp S         &kp D         &kp F         &kp G            &kp H    &kp J         &kp K         &kp L         &lt NUM SQT
-&hm LSHFT Z      &hm LCTRL X   &kp C         &hm LGUI V    &kp B            &kp N         &hm RGUI M    &hm RALT COMMA &hm RCTRL DOT &hm RSHFT FSLH
+&hm_shift LSHFT Z      &hm LCTRL X   &kp C         &hm LGUI V    &kp B            &kp N         &hm RGUI M    &hm RALT COMMA &hm RCTRL DOT &hm_shift RSHFT FSLH
              &mt LS(LC(LA(LGUI))) ESC &kp LALT &kp LGUI                     &kp RET       &lt NAV SPACE &kp BSPC
             >;
         };
